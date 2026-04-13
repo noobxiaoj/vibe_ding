@@ -1,0 +1,24 @@
+# 依赖目录
+node_modules/
+
+# VS Code 扩展打包产物
+*.vsix
+
+# 本地编辑器配置
+.vscode/
+
+# Codex/本地运行状态文件
+.codex
+vibe-last.json
+
+# 包管理器日志
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 临时和缓存文件
+.DS_Store
+*.log
+*.tmp
+*.temp

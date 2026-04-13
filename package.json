@@ -1,0 +1,147 @@
+{
+  "name": "vibe-ding",
+  "displayName": "Vibe Ding",
+  "description": "Automatically enables Codex/Claude hooks and reminds you when a task finishes. / 自动开启 Codex/Claude hooks，并在任务结束时提醒。",
+  "version": "0.9.0",
+  "publisher": "xiaoj",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:vibeDing.testStopNotification"
+  ],
+  "contributes": {
+    "icons": {
+      "vibe-ding-claude": {
+        "description": "Claude icon",
+        "default": {
+          "fontPath": "resources/claude-icon.woff",
+          "fontCharacter": "\\f101"
+        }
+      },
+      "vibe-ding-codex": {
+        "description": "Codex icon",
+        "default": {
+          "fontPath": "resources/codex-icon.woff",
+          "fontCharacter": "\\e900"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "vibeDing.testStopNotification",
+        "title": "Vibe Ding: Test Finish Reminder / 测试结束提醒"
+      }
+    ],
+    "configuration": {
+      "title": "Vibe Ding",
+      "properties": {
+        "vibeDing.enabled": {
+          "type": "boolean",
+          "default": true,
+          "title": "Enable Vibe Ding / 启用 Vibe Ding",
+          "description": "Enable or disable Vibe Ding. / 是否启用 Vibe Ding。"
+        },
+        "vibeDing.language": {
+          "type": "string",
+          "default": "en",
+          "enum": [
+            "en",
+            "zh-CN"
+          ],
+          "enumDescriptions": [
+            "English / 英文",
+            "Simplified Chinese / 简体中文"
+          ],
+          "title": "Runtime Language / 运行时语言",
+          "description": "Language used by runtime reminders, tooltips, output messages, and external hook status text. / 运行时提醒、悬停提示、输出消息和外部 hook 状态文本使用的语言。"
+        },
+        "vibeDing.autoWriteHooks": {
+          "type": "boolean",
+          "default": true,
+          "title": "Auto Write Hooks / 自动写入 Hooks",
+          "description": "Automatically writes Codex/Claude hook configuration. Windows is skipped automatically. / 自动写入 Codex/Claude 的 hooks 配置（Windows 会自动跳过）。"
+        },
+        "vibeDing.detectCodex": {
+          "type": "boolean",
+          "default": true,
+          "title": "Detect Codex / 检测 Codex",
+          "description": "Detect the Codex CLI, then write and watch Codex hooks when available. / 是否检测 Codex CLI，并在可用时写入和监听 Codex hooks。"
+        },
+        "vibeDing.detectClaude": {
+          "type": "boolean",
+          "default": true,
+          "title": "Detect Claude Code / 检测 Claude Code",
+          "description": "Detect the Claude Code CLI, then write and watch Claude Code hooks when available. / 是否检测 Claude Code CLI，并在可用时写入和监听 Claude Code hooks。"
+        },
+        "vibeDing.showCodexStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Codex Status Bar Icon / 显示 Codex 底部状态",
+          "description": "Show the Codex icon in the VS Code status bar. / 是否在 VS Code 底部状态栏显示 Codex 图标。"
+        },
+        "vibeDing.showClaudeStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Claude Code Status Bar Icon / 显示 Claude Code 底部状态",
+          "description": "Show the Claude Code icon in the VS Code status bar. / 是否在 VS Code 底部状态栏显示 Claude Code 图标。"
+        },
+        "vibeDing.codexHookLogPath": {
+          "type": "string",
+          "default": "~/.codex/hook-events.jsonl",
+          "title": "Codex Hook Log Path / Codex Hook 日志路径",
+          "description": "Path to the Codex start and finish event marker file. / Codex 开始和结束事件标记文件路径。"
+        },
+        "vibeDing.claudeHookLogPath": {
+          "type": "string",
+          "default": "~/.claude/hook-events.jsonl",
+          "title": "Claude Hook Log Path / Claude Hook 日志路径",
+          "description": "Path to the Claude Code start and finish event marker file. / Claude Code 开始和结束事件标记文件路径。"
+        },
+        "vibeDing.notifyEnabled": {
+          "type": "boolean",
+          "default": true,
+          "title": "Enable Finish Reminder / 启用结束提醒",
+          "description": "Enable or disable finish reminders. / 是否启用结束提醒。"
+        },
+        "vibeDing.notifyInNotification": {
+          "type": "boolean",
+          "default": true,
+          "title": "VS Code Notification / VS Code 提醒",
+          "description": "Show a VS Code popup notification when a task finishes. / 结束时显示 VS Code 悬浮通知提醒。"
+        },
+        "vibeDing.notifyInExternalHook": {
+          "type": "boolean",
+          "default": false,
+          "title": "External Hook Reminder / 外部 Hook 提醒",
+          "description": "Append JSONL records to the external hook event file when tasks start and finish, so other reminder tools can listen and notify. / 开始和结束时向外部 hook 事件文件追加 JSONL 记录，方便其他软件监听并自行提醒。"
+        },
+        "vibeDing.externalHookLogPath": {
+          "type": "string",
+          "default": "~/.vibe-ding/external-hook-events.jsonl",
+          "title": "External Hook Event Path / 外部 Hook 事件路径",
+          "description": "JSONL event file path for external reminder tools. Local usage writes locally; Remote SSH usage writes on the remote Linux host. / 外部提醒软件要监听的 JSONL 事件文件路径。本机使用时位于本机，Remote SSH 使用时位于远端 Linux。"
+        },
+        "vibeDing.notifyCooldownSeconds": {
+          "type": "number",
+          "default": 3,
+          "title": "Reminder Cooldown (Seconds) / 提醒冷却时间（秒）",
+          "description": "Minimum interval between reminders of the same type, used to avoid notification spam. / 同类提醒的最短间隔，避免短时间内刷屏。"
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.90.0"
+  }
+}
